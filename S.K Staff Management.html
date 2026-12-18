@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S.K Staff Management</title>
+<meta name="claude:search" content="S.K Staff Management is a staff directory app that organizes employees by company, then job post, then individual profile. You can add, edit and delete companies, posts and staff, track salary, documents, leave and notes, search globally, and print a profile summary. Clean white and indigo HR dashboard style.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--soft:#f1f3f9;--text:#1f2433;--muted:#6b7285;--line:#e3e6ef;--ac:#4f46e5;--acs:#eef0ff;--ok:#0f9d58;--warn:#d98a00;--bad:#d93a3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12141c;--card:#1b1e29;--soft:#252936;--text:#e8eaf2;--muted:#9aa1b5;--line:#2c3040;--ac:#8b86ff;--acs:#262a4a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12141c;--card:#1b1e29;--soft:#252936;--text:#e8eaf2;--muted:#9aa1b5;--line:#2c3040;--ac:#8b86ff;--acs:#262a4a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ac);cursor:pointer;white-space:nowrap}
+.gs{position:relative;flex:1;min-width:220px;max-width:560px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px}
+.dd{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px #0003;max-height:60vh;overflow:auto;display:none}
+.dd div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--line)}.dd div:hover{background:var(--acs)}.dd small{color:var(--muted);display:block}
+main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 18px}
+.crumb{color:var(--muted);font-size:15px}.crumb a{color:var(--ac);cursor:pointer;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--soft)}.pri{background:var(--ac);color:#fff;border-color:var(--ac)}.pri:hover{background:var(--ac);opacity:.9}
+.dng{color:var(--bad)}.sm{padding:6px 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.click{cursor:pointer;transition:.15s}.click:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:0 6px 18px #4f46e51f}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:10px;flex:none;overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover}
+.meta{color:var(--muted);font-size:15px}.acts{display:flex;gap:6px;margin-top:12px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row:hover{background:var(--acs)}
+.row .ico{margin:0;width:44px;height:44px;border-radius:50%}.grow{flex:1;min-width:0}
+.badge{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft)}
+.Active,.Approved{color:var(--ok);background:#0f9d5822}.On\ Leave,.Pending{color:var(--warn);background:#d98a0022}.Resigned{color:var(--bad);background:#d93a3a22}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0;padding-bottom:4px}
+.tab{padding:9px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line)}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 20px}
+.kv label{display:block;font-size:13px;color:var(--muted)}.kv div{font-weight:500;word-break:break-word}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:10px;text-align:center;color:var(--muted);min-height:130px;display:grid;place-items:center}.slot img{max-width:100%;max-height:200px;border-radius:8px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:15px}th{color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stats b{font-size:24px;display:block}
+.mb{position:fixed;inset:0;background:#0008;z-index:50;display:grid;place-items:center;padding:16px}
+.modal{background:var(--card);border-radius:16px;width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:22px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg .full{grid-column:1/-1}.fg label{font-size:13px;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.fg img{max-width:100%;max-height:120px;margin-top:6px;border-radius:8px}
+.mf{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:99}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+@media(max-width:600px){.fg{grid-template-columns:1fr}.stats b{font-size:20px}main{padding:16px 14px 60px}}
+@media print{body>*:not(.mb){display:none!important}.mb{position:static;background:none;padding:0}.modal{max-height:none;box-shadow:none}.mf{display:none}}
+</style>
+</head>
+<body>
+<header><div class="logo" onclick="go('home')">🏢 S.K Staff Management</div>
+<div class="gs"><input id="gq" placeholder="Search name, phone, citizenship no. or company…" oninput="gsearch(this.value)" autocomplete="off"><div class="dd" id="dd"></div></div></header>
+<main id="app"></main>
+<script>
+const K='sk-staff-v1',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,tab='personal',tmp={};
+try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!db||!db.companies)db=seed();
+function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){toast('Storage full – could not save')}}
+function seed(){
+ const c=['Himalaya Trading Pvt. Ltd.','Sunrise Hotel & Resort','Everest Logistics'].map(n=>({id:uid(),name:n}));
+ const P=[];const mk=(ci,n)=>{const p={id:uid(),cid:c[ci].id,name:n};P.push(p);return p};
+ const m=mk(0,'Manager'),a=mk(0,'Accountant');mk(0,'Receptionist');const r=mk(1,'Receptionist');mk(1,'Chef');mk(1,'Housekeeping');const d=mk(2,'Driver');mk(2,'Warehouse Supervisor');
+ const st=(p,o)=>({id:uid(),pid:p.id,cid:p.cid,gender:'Male',marital:'Single',etype:'Full-time',status:'Active',freq:'Monthly',annual:18,leaves:[],...o});
+ return{companies:c,posts:P,staff:[
+  st(m,{name:'Ram Bahadur Thapa',phone:'9841000001',ename:'Sita Thapa',ephone:'9841000011',email:'ram@example.com',caddr:'Baneshwor, Kathmandu',paddr:'Gorkha',dob:'1988-04-12',blood:'O+',marital:'Married',citNo:'27-01-72-01234',pan:'301234567',dept:'Management',empId:'HT-001',join:'2019-03-01',basic:60000,allow:8000,deduct:5000,bank:'Nabil Bank',acc:'0123456789',holder:'Ram Bahadur Thapa',notes:'Excellent performance in 2025 review.',leaves:[{id:uid(),from:'2026-06-10',to:'2026-06-12',type:'Annual',reason:'Family trip',status:'Approved'}]}),
+  st(a,{name:'Anita Sharma',phone:'9851000002',ename:'Hari Sharma',ephone:'9851000022',email:'anita@example.com',caddr:'Lalitpur',paddr:'Pokhara',dob:'1993-09-25',gender:'Female',blood:'A+',citNo:'33-02-70-05678',pan:'302345678',dept:'Finance',empId:'HT-002',join:'2021-07-15',basic:45000,allow:4000,deduct:3500,bank:'Global IME Bank',acc:'9876543210',holder:'Anita Sharma',status:'On Leave',leaves:[{id:uid(),from:'2026-12-15',to:'2026-12-20',type:'Sick',reason:'Medical rest',status:'Pending'}]}),
+  st(r,{name:'Binod Karki',phone:'9861000003',ename:'Maya Karki',ephone:'9861000033',caddr:'Thamel, Kathmandu',dob:'1998-01-30',blood:'B+',citNo:'12-04-75-09876',dept:'Front Desk',empId:'SH-014',join:'2023-02-10',etype:'Part-time',basic:28000,allow:2000,deduct:1500,bank:'NIC Asia',acc:'5550001112',holder:'Binod Karki'}),
+  st(d,{name:'Suresh Gurung',phone:'9801000004',caddr:'Kalanki, Kathmandu',dob:'1985-11-05',citNo:'09-03-68-04321',dept:'Transport',empId:'EL-007',join:'2018-05-20',etype:'Contract',basic:32000,allow:3000,deduct:2000})
+ ]}}
+/* ---------- Field config ---------- */
+const G=['Male','Female','Other'],BG=['A+','A-','B+','B-','AB+','AB-','O+','O-'],MS=['Single','Married','Divorced','Widowed'],ET=['Full-time','Part-time','Contract'],ST=['Active','On Leave','Resigned'],FQ=['Monthly','Weekly','Bi-weekly','Daily'];
+const SEC={
+ personal:['Personal & Contact',[['photo','Profile photo','img',0,0,240],['name','Full name','text',1],['phone','Phone number','tel',1],['ename','Emergency contact name','text'],['ephone','Emergency contact number','tel'],['email','Email','email'],['caddr','Current address','text'],['paddr','Permanent address','text'],['dob','Date of birth','date'],['gender','Gender','select',0,G],['blood','Blood group','select',0,BG],['marital','Marital status','select',0,MS]]],
+ docs:['Official Documents & ID',[['citNo','Citizenship number','text'],['pan','PAN / Tax ID','text'],['natId','National ID / Passport (optional)','text'],['cz1','Citizenship – front','img',0,0,900],['cz2','Citizenship – back','img',0,0,900],['resume','Contract / Resume (file name)','file']]],
+ job:['Job & Role',[['pid','Post / Designation','post',1],['dept','Department','text'],['empId','Employee ID','text'],['join','Joining date','date'],['etype','Employment type','select',0,ET],['status','Status','select',0,ST]]],
+ pay:['Salary & Bank',[['basic','Basic salary','number'],['allow','Allowances / Bonuses','number'],['deduct','Deductions','number'],['freq','Payment frequency','select',0,FQ],['bank','Bank name','text'],['acc','Account number','text'],['holder','Account holder name','text']]],
+ leave:['Leave & Attendance',[]],
+ notes:['Notes & Remarks',[['notes','HR notes, performance remarks, warnings','textarea']]]
+};
+const money=n=>'Rs. '+(+n||0).toLocaleString('en-IN');
+const net=s=>(+s.basic||0)+(+s.allow||0)-(+s.deduct||0);
+const days=l=>Math.max(1,Math.round((new Date(l.to)-new Date(l.from))/864e5)+1)||1;
+const taken=s=>s.leaves.filter(l=>l.status==='Approved').reduce((a,l)=>a+days(l),0);
+const cname=id=>(db.companies.find(c=>c.id===id)||{}).name||'';
+const pname=id=>(db.posts.find(p=>p.id===id)||{}).name||'';
+const count=(k,id)=>db.staff.filter(s=>s[k]===id).length;
+const init=n=>esc((n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase());
+const av=s=>`<div class="ico">${s.photo?`<img src="${s.photo}" alt="">`:init(s.name)}</div>`;
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function go(h){location.hash=h}
+/* ---------- Modals ---------- */
+function modal(html){closeM();const m=document.createElement('div');m.className='mb';m.id='mb';m.innerHTML=`<div class="modal">${html}</div>`;m.onclick=e=>{if(e.target===m)closeM()};document.body.appendChild(m)}
+function closeM(){const m=$('#mb');if(m)m.remove()}
+function ask(msg,fn){window._ok=()=>{closeM();fn()};modal(`<h2>Please confirm</h2><p>${msg}</p><div class="mf"><button class="btn" onclick="closeM()">Cancel</button><button class="btn pri" style="background:var(--bad);border-color:var(--bad)" onclick="_ok()">Delete</button></div>`)}
+function pick(inp,n,max){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmp[n]=c.toDataURL('image/jpeg',.75);const p=document.getElementById('pv-'+n);p.src=tmp[n];p.style.display='block'};im.src=r.result};r.readAsDataURL(f)}
+function form(title,fields,v,cb,extra){
+ tmp={};
+ const h=fields.map(f=>{const[n,l,t,req,o,max]=f,val=v[n]??'';let i;
+  if(t==='img'){tmp[n]=val;i=`<input type="file" accept="image/*" onchange="pick(this,'${n}',${max||600})"><img id="pv-${n}" src="${val}" style="display:${val?'block':'none'}">`}
+  else if(t==='file'){i=`<input type="file" onchange="tmp.${n}=this.files[0]?this.files[0].name:''"><small class="meta">${val?'Current: '+esc(val):'No file yet'}</small>`;tmp[n]=val}
+  else if(t==='select'||t==='post'){const op=t==='post'?db.posts.filter(p=>p.cid===v.cid).map(p=>[p.id,p.name]):o.map(x=>[x,x]);i=`<select name="${n}">${op.map(([a,b])=>`<option value="${esc(a)}" ${a===val?'selected':''}>${esc(b)}</option>`).join('')}</select>`}
+  else if(t==='textarea')i=`<textarea name="${n}" rows="6">${esc(val)}</textarea>`;
+  else i=`<input name="${n}" type="${t}" value="${esc(val)}">`;
+  return`<div class="${t==='textarea'||t==='img'?'full':''}"><label>${l}${req?' *':''}</label>${i}</div>`}).join('');
+ modal(`<h2>${title}</h2><div class="fg" id="fm">${h}</div><div class="mf"><button class="btn" onclick="closeM()">Cancel</button><button class="btn pri" id="sv">Save</button></div>`);
+ $('#sv').onclick=()=>{const out={};
+  for(const f of fields){const n=f[0],e=$('#fm [name="'+n+'"]');out[n]=e?e.value.trim():tmp[n];if(f[3]&&!out[n]){toast(f[1]+' is required');return}}
+  closeM();cb(out)}}
+/* ---------- CRUD ---------- */
+const addCompany=()=>form('Add company',[['name','Company name','text',1]],{},o=>{db.companies.push({id:uid(),...o});save();render()});
+const editCompany=id=>form('Edit company',[['name','Company name','text',1]],db.companies.find(c=>c.id===id),o=>{Object.assign(db.companies.find(c=>c.id===id),o);save();render()});
+const delCompany=id=>ask(`Delete <b>${esc(cname(id))}</b> with all its posts and ${count('cid',id)} staff? This cannot be undone.`,()=>{db.companies=db.companies.filter(c=>c.id!==id);db.posts=db.posts.filter(p=>p.cid!==id);db.staff=db.staff.filter(s=>s.cid!==id);save();render()});
+const addPost=cid=>form('Add post',[['name','Post / Designation','text',1]],{},o=>{db.posts.push({id:uid(),cid,...o});save();render()});
+const editPost=id=>form('Edit post',[['name','Post / Designation','text',1]],db.posts.find(p=>p.id===id),o=>{Object.assign(db.posts.find(p=>p.id===id),o);save();render()});
+const delPost=id=>ask(`Delete post <b>${esc(pname(id))}</b> and its ${count('pid',id)} staff?`,()=>{db.posts=db.posts.filter(p=>p.id!==id);db.staff=db.staff.filter(s=>s.pid!==id);save();render()});
+function addStaff(pid){const p=db.posts.find(x=>x.id===pid),f=SEC.personal[1].concat(SEC.job[1].slice(1));
+ form('Add staff to '+esc(p.name),f,{status:'Active',gender:'Male',marital:'Single',etype:'Full-time'},o=>{const s={id:uid(),pid,cid:p.cid,freq:'Monthly',annual:18,leaves:[],...o};db.staff.push(s);save();go('s-'+s.id)})}
+function editSec(sid,k){const s=db.staff.find(x=>x.id===sid);form('Edit – '+SEC[k][0],SEC[k][1],s,o=>{Object.assign(s,o);if(k==='job')s.cid=db.posts.find(p=>p.id===s.pid).cid;save();render()})}
+const delStaff=sid=>{const s=db.staff.find(x=>x.id===sid);ask(`Delete staff profile <b>${esc(s.name)}</b>?`,()=>{db.staff=db.staff.filter(x=>x.id!==sid);save();go('p-'+s.pid)})};
+function addLeave(sid){form('Add leave record',[['from','From','date',1],['to','To','date',1],['type','Leave type','select',0,['Annual','Sick','Casual']],['reason','Reason','text'],['status','Status','select',0,['Approved','Pending']]],{type:'Annual',status:'Approved'},o=>{db.staff.find(x=>x.id===sid).leaves.push({id:uid(),...o});save();render()})}
+const delLeave=(sid,lid)=>ask('Delete this leave record?',()=>{const s=db.staff.find(x=>x.id===sid);s.leaves=s.leaves.filter(l=>l.id!==lid);save();render()});
+const editAnnual=sid=>{const s=db.staff.find(x=>x.id===sid);form('Annual leave allowance',[['annual','Days per year','number']],s,o=>{s.annual=+o.annual||0;save();render()})};
+/* ---------- Search ---------- */
+function gsearch(q){q=q.trim().toLowerCase();const d=$('#dd');if(!q){d.style.display='none';return}
+ const st=db.staff.filter(s=>[s.name,s.phone,s.citNo,cname(s.cid)].some(x=>(x||'').toLowerCase().includes(q))).slice(0,8);
+ const cs=db.companies.filter(c=>c.name.toLowerCase().includes(q)).slice(0,4);
+ d.innerHTML=cs.map(c=>`<div onclick="jump('c-${c.id}')">🏢 ${esc(c.name)}<small>Company · ${count('cid',c.id)} staff</small></div>`).join('')+st.map(s=>`<div onclick="jump('s-${s.id}')">👤 ${esc(s.name)}<small>${esc(pname(s.pid))} · ${esc(cname(s.cid))} · ${esc(s.phone)}</small></div>`).join('')||'<div>No results</div>';
+ d.style.display='block'}
+function jump(h){$('#dd').style.display='none';$('#gq').value='';go(h)}
+document.addEventListener('click',e=>{if(!e.target.closest('.gs'))$('#dd').style.display='none'});
+/* ---------- Views ---------- */
+const crumbs=a=>`<div class="crumb">${a.map(([t,h])=>h?`<a onclick="go('${h}')">${esc(t)}</a>`:`<b>${esc(t)}</b>`).join(' › ')}</div>`;
+const acts=(e,d)=>`<div class="acts"><button class="btn sm" onclick="event.stopPropagation();${e}">✏️ Edit</button><button class="btn sm dng" onclick="event.stopPropagation();${d}">🗑 Delete</button></div>`;
+function vHome(){
+ const q=(window.cq||'').toLowerCase(),cs=db.companies.filter(c=>c.name.toLowerCase().includes(q));
+ return`<div class="bar"><div><h1>Company Directory</h1><div class="meta">${db.companies.length} companies · ${db.staff.length} staff</div></div><button class="btn pri" onclick="addCompany()">+ Add Company</button></div>
+ <input placeholder="Search companies…" value="${esc(window.cq||'')}" oninput="cq=this.value;rerenderGrid()" style="max-width:420px;margin-bottom:16px">
+ <div id="cg">${gridC(cs)}</div>`}
+const gridC=cs=>cs.length?`<div class="grid">${cs.map(c=>`<div class="card click" onclick="go('c-${c.id}')"><div class="ico">${init(c.name)}</div><h2 style="margin:0">${esc(c.name)}</h2><div class="meta">👥 ${count('cid',c.id)} staff · ${db.posts.filter(p=>p.cid===c.id).length} posts</div>${acts(`editCompany('${c.id}')`,`delCompany('${c.id}')`)}</div>`).join('')}</div>`:'<div class="empty">No companies found.</div>';
+function rerenderGrid(){$('#cg').innerHTML=gridC(db.companies.filter(c=>c.name.toLowerCase().includes((cq||'').toLowerCase())))}
+function vCompany(id){const c=db.companies.find(x=>x.id===id);if(!c)return nf();const ps=db.posts.filter(p=>p.cid===id);
+ return`${crumbs([['Home','home'],[c.name]])}<div class="bar"><div><h1>${esc(c.name)}</h1><div class="meta">${count('cid',id)} staff across ${ps.length} posts</div></div><button class="btn pri" onclick="addPost('${id}')">+ Add Post</button></div>
+ ${ps.length?`<div class="grid">${ps.map(p=>`<div class="card click" onclick="go('p-${p.id}')"><div class="ico">💼</div><h2 style="margin:0">${esc(p.name)}</h2><div class="meta">${count('pid',p.id)} staff</div>${acts(`editPost('${p.id}')`,`delPost('${p.id}')`)}</div>`).join('')}</div>`:'<div class="empty">No posts yet. Add the first one.</div>'}`}
+function vPost(id){const p=db.posts.find(x=>x.id===id);if(!p)return nf();const c=db.companies.find(x=>x.id===p.cid),ss=db.staff.filter(s=>s.pid===id);
+ return`${crumbs([['Home','home'],[c.name,'c-'+c.id],[p.name]])}<div class="bar"><div><h1>${esc(p.name)}</h1><div class="meta">${esc(c.name)} · ${ss.length} staff</div></div><button class="btn pri" onclick="addStaff('${id}')">+ Add Staff</button></div>
+ <div class="card" style="padding:0">${ss.length?ss.map(s=>`<div class="row" onclick="go('s-${s.id}')">${av(s)}<div class="grow"><b>${esc(s.name)}</b><div class="meta"><a href="tel:${esc(s.phone)}" onclick="event.stopPropagation()" style="color:var(--ac)">📞 ${esc(s.phone)}</a></div></div><span class="badge ${s.status}">${esc(s.status)}</span></div>`).join(''):'<div class="empty">No staff in this post yet.</div>'}</div>`}
+const kv=(s,f)=>`<div class="kv">${f.filter(x=>x[2]!=='img').map(([n,l,t])=>{let v=s[n]??'';if(n==='pid')v=pname(v);else if(t==='tel'&&v)v=`<a href="tel:${esc(v)}" style="color:var(--ac)">${esc(v)}</a>`;else v=esc(v);return`<div><label>${l}</label>${v||'<span class="meta">—</span>'}</div>`}).join('')}</div>`;
+function vStaff(id){const s=db.staff.find(x=>x.id===id);if(!s)return nf();const p=db.posts.find(x=>x.id===s.pid);
+ let body='';const edit=k=>`<button class="btn sm" onclick="editSec('${id}','${k}')">✏️ Edit</button>`;
+ const head=k=>`<div class="bar" style="margin-top:0"><h2 style="margin:0">${SEC[k][0]}</h2>${edit(k)}</div>`;
+ if(tab==='personal')body=head('personal')+kv(s,SEC.personal[1]);
+ if(tab==='docs')body=head('docs')+kv(s,SEC.docs[1])+`<div class="docs">${[['cz1','Citizenship front'],['cz2','Citizenship back']].map(([n,l])=>`<div><div class="meta">${l}</div><div class="slot">${s[n]?`<img src="${s[n]}" alt="${l}">`:'No image uploaded'}</div></div>`).join('')}</div>`;
+ if(tab==='job')body=head('job')+kv({...s,company:cname(s.cid)},[['company','Assigned company']].concat(SEC.job[1]));
+ if(tab==='pay')body=head('pay')+`<div class="stats"><div class="card"><span class="meta">Basic + Allowances</span><b>${money((+s.basic||0)+(+s.allow||0))}</b></div><div class="card"><span class="meta">Deductions</span><b>${money(s.deduct)}</b></div><div class="card"><span class="meta">Net salary</span><b style="color:var(--ok)">${money(net(s))}</b></div></div>`+kv(s,SEC.pay[1]);
+ if(tab==='leave'){const t=taken(s);body=`<div class="bar" style="margin-top:0"><h2 style="margin:0">Leave & Attendance</h2><div style="display:flex;gap:8px"><button class="btn sm" onclick="editAnnual('${id}')">Set allowance</button><button class="btn pri sm" onclick="addLeave('${id}')">+ Add Leave Record</button></div></div>
+  <div class="stats"><div class="card"><span class="meta">Annual balance</span><b>${s.annual} d</b></div><div class="card"><span class="meta">Leave taken</span><b>${t} d</b></div><div class="card"><span class="meta">Remaining</span><b style="color:var(--ok)">${s.annual-t} d</b></div></div>
+  <div style="overflow-x:auto">${s.leaves.length?`<table><tr><th>From</th><th>To</th><th>Type</th><th>Reason</th><th>Status</th><th></th></tr>${s.leaves.map(l=>`<tr><td>${esc(l.from)}</td><td>${esc(l.to)}</td><td>${esc(l.type)}</td><td>${esc(l.reason)}</td><td><span class="badge ${l.status}">${l.status}</span></td><td><button class="btn sm dng" onclick="delLeave('${id}','${l.id}')">🗑</button></td></tr>`).join('')}</table>`:'<div class="empty">No leave records.</div>'}</div>`}
+ if(tab==='notes')body=head('notes')+`<div style="white-space:pre-wrap">${esc(s.notes)||'<span class="meta">No notes yet.</span>'}</div>`;
+ return`${crumbs([['Home','home'],[cname(s.cid),'c-'+s.cid],[p.name,'p-'+p.id],[s.name]])}
+ <div class="card" style="margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="ico" style="width:80px;height:80px;border-radius:50%;margin:0;font-size:28px">${s.photo?`<img src="${s.photo}" alt="">`:init(s.name)}</div>
+ <div class="grow"><h1>${esc(s.name)}</h1><div class="meta">${esc(p.name)} · ${esc(cname(s.cid))}</div><span class="badge ${s.status}">${esc(s.status)}</span></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="tel:${esc(s.phone)}">📞 Call</a><button class="btn" onclick="summary('${id}')">🖨 Print / Export</button><button class="btn dng" onclick="delStaff('${id}')">🗑 Delete</button></div></div>
+ <div class="tabs">${Object.entries(SEC).map(([k,v])=>`<div class="tab ${tab===k?'on':''}" onclick="tab='${k}';render()">${v[0]}</div>`).join('')}</div><div class="card">${body}</div>`}
+const nf=()=>'<div class="empty">Not found. <a class="btn" onclick="go(\'home\')">Go home</a></div>';
+function sumText(s){const L=(a,o)=>a.map(([k,l])=>`${l}: ${o[k]||'—'}`).join('\n');
+ return`S.K STAFF MANAGEMENT — STAFF PROFILE\n\n${s.name}\n${pname(s.pid)}, ${cname(s.cid)}\n\n[Personal & Contact]\n${L(SEC.personal[1].filter(f=>f[2]!=='img').map(f=>[f[0],f[1]]),s)}\n\n[Documents]\n${L([['citNo','Citizenship No.'],['pan','PAN / Tax ID'],['natId','National ID / Passport']],s)}\n\n[Job]\nCompany: ${cname(s.cid)}\n${L(SEC.job[1].slice(1).map(f=>[f[0],f[1]]),s)}\n\n[Salary]\nBasic: ${money(s.basic)}\nAllowances: ${money(s.allow)}\nDeductions: ${money(s.deduct)}\nNet: ${money(net(s))}\nBank: ${s.bank||'—'} / ${s.acc||'—'} / ${s.holder||'—'}\n\n[Leave]\nAnnual: ${s.annual}, Taken: ${taken(s)}, Remaining: ${s.annual-taken(s)}\n\n[Notes]\n${s.notes||'—'}`}
+function summary(id){const s=db.staff.find(x=>x.id===id);window._t=sumText(s);
+ modal(`<h2>Staff summary</h2><pre style="white-space:pre-wrap;font:14px/1.6 inherit;margin:0;font-family:inherit">${esc(_t)}</pre><div class="mf"><button class="btn" onclick="closeM()">Close</button><button class="btn pri" onclick="navigator.clipboard.writeText(_t).then(()=>toast('Copied to clipboard'),()=>toast('Copy not available'))">Copy text</button></div><p class="meta" style="margin:10px 0 0">To save as PDF, use the artifact’s Export → PDF.</p>`)}
+/* ---------- Router ---------- */
+function render(){closeM();const h=location.hash.slice(1)||'home',[k,id]=[h.split('-')[0],h.slice(h.indexOf('-')+1)];
+ $('#app').innerHTML=k==='c'?vCompany(id):k==='p'?vPost(id):k==='s'?vStaff(id):vHome()}
+let last='';addEventListener('hashchange',()=>{if(location.hash!==last)tab='personal';last=location.hash;render();scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
